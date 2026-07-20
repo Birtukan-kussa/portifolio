@@ -1,6 +1,6 @@
-import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
-import { EmailTemplate } from '../../components/EmailTemplate';
+import { NextResponse } from "next/server";
+import { Resend } from "resend";
+import { EmailTemplate } from "../../components/EmailTemplate";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -10,9 +10,9 @@ export async function POST(req: Request) {
     const { email, subject, message } = body;
 
     const { data, error } = await resend.emails.send({
-      from: 'Portfolio Contact <onboarding@resend.dev>',
-      to: ['birtukankussa@gmail.com'],
-      subject: subject || 'New message from your portfolio',
+      from: "Portfolio Contact <onboarding@resend.dev>",
+      to: ["birtukankussa@gmail.com"],
+      subject: subject || "New message from your portfolio",
       replyTo: email,
       react: EmailTemplate({ email, subject, message }),
     });
@@ -22,7 +22,10 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json(data);
-  } catch (err: any) {
-    return NextResponse.json({ message: err.message }, { status: 500 });
+  } catch (err: unknown) {
+    const message =
+      err instanceof Error ? err.message : "An unexpected error occurred";
+
+    return NextResponse.json({ message }, { status: 500 });
   }
 }
