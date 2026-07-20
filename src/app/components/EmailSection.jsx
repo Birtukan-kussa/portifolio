@@ -1,11 +1,18 @@
 "use client";
-import React from 'react';
-import Link from "next/link"; // ✅ lowercase 'link'
-import Image from "next/image";
+import React, { useState } from 'react';
+import Link from "next/link";
+import { FaGithub, FaLinkedin, FaTelegram, FaInstagram, FaFacebook, FaEnvelope, FaPhone } from "react-icons/fa";
 
 const EmailSection = () => {
+  const [emailSubmitted, setEmailSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [error, setError] = useState(false);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsSending(true);
+    setError(false);
+
     const data = {
       email: e.target.email.value,
       subject: e.target.subject.value,
@@ -22,14 +29,26 @@ const EmailSection = () => {
       },
       body: JSONdata,
     };
-    const response = await fetch(endpoint, options);
-    const result = await response.json();
-    if (response.status === 200) {
-      console.log('email sent successfully');
+
+    try {
+      const response = await fetch(endpoint, options);
+      const result = await response.json();
+      if (response.status === 200) {
+        console.log('email sent successfully');
+        setEmailSubmitted(true);
+        e.target.reset();
+      } else {
+        setError(true);
+      }
+    } catch (err) {
+      setError(true);
+    } finally {
+      setIsSending(false);
     }
   }
+
   return (
-    <section className="grid md:grid-cols-2 my-12 md:my-12 py-24 gap-4 relative">
+    <section id="contact" className="grid md:grid-cols-2 my-12 md:my-12 py-24 gap-4 relative">
       <div className="absolute  rounded-full h-80 w-80 blur-3xl z-0 bg-[radial-gradient(ellipse_at_center,_#6B21A8_0%,_transparent_100%)] top-full -left-4 transform -translate-x-1/2 -translate-y-1/2"></div>
       <div className="z-10">
         <h5 className="text-xl font-bold text-white my-2">Let's Connect</h5>
@@ -39,25 +58,71 @@ const EmailSection = () => {
           I'll get back to you as soon as possible.
         </p>
 
-        <div className="socials flex flex-row gap-4">
-          <Link href="https://github.com" target="_blank">
-            <Image
-              src="/github.svg"   // ✅ direct from /public
-              alt="Github Icon"
-              width={30}
-              height={30}
-              className="hover:opacity-70 text-white fill-black"
-            />
+        <div className="socials flex flex-col gap-4">
+          <Link
+            href="tel:+251905043657"
+            className="flex items-center gap-3 text-[#ADB7BE] hover:text-white transition-colors"
+          >
+            <FaPhone size={22} />
+            <span>+251 905 043 657</span>
           </Link>
 
-          <Link href="https://linkedin.com" target="_blank">
-            <Image
-              src="/linkedin.svg" // ✅ direct from /public
-              alt="Linkedin Icon"
-              width={30}
-              height={30}
-              className="hover:opacity-70 text-white fill-black"
-            />
+          <Link
+            href="mailto:birtukankussa@gmail.com"
+            className="flex items-center gap-3 text-[#ADB7BE] hover:text-white transition-colors"
+          >
+            <FaEnvelope size={22} />
+            <span>birtukankussa@gmail.com</span>
+          </Link>
+
+          <Link
+            href="https://t.me/CHIIRRO"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 text-[#ADB7BE] hover:text-white transition-colors"
+          >
+            <FaTelegram size={22} />
+            <span>https://t.me/CHIIRRO</span>
+          </Link>
+
+          <Link
+            href="https://github.com/Birtukan-kussa"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 text-[#ADB7BE] hover:text-white transition-colors"
+          >
+            <FaGithub size={22} />
+            <span>Birtukan-kussa</span>
+          </Link>
+
+          <Link
+            href="https://www.linkedin.com/in/bertukan-kussa-b662123a2"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 text-[#ADB7BE] hover:text-white transition-colors"
+          >
+            <FaLinkedin size={22} />
+            <span>Bertukan Kussa</span>
+          </Link>
+
+          <Link
+            href="https://instagram.com/_chirro57"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 text-[#ADB7BE] hover:text-white transition-colors"
+          >
+            <FaInstagram size={22} />
+            <span>_chirro57</span>
+          </Link>
+
+          <Link
+            href="https://facebook.com/BK-Chirro"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 text-[#ADB7BE] hover:text-white transition-colors"
+          >
+            <FaFacebook size={22} />
+            <span>BK Chirro</span>
           </Link>
         </div>
       </div>
@@ -70,18 +135,20 @@ const EmailSection = () => {
             name = "email"
             id="email"
             type="email"
+            required
             placeholder="bkkk@gmail.com"
             className="p-2 rounded-lg border border-[#33353F] bg-[#18191E] text-gray-100 text-sm placeholder-[#9CA2A9] block"
 
           />
           </div>
 
-          <div className="">
+          <div className="mb-6">
           <label htmlFor="Subject" className="text-white block mb-2 text-sm font-medium ">Subject</label> 
           <input
             name="subject"
             id="Subject"
             type="text"
+            required
             placeholder="Just want to say hi!"
             className="p-2 rounded-lg border border-[#33353F] bg-[#18191E] text-gray-100 text-sm placeholder-[#9CA2A9] block"
 
@@ -93,13 +160,30 @@ const EmailSection = () => {
           <textarea
             name="message"
             id="message"
+            required
             className="p-2 rounded-lg border border-[#33353F] bg-[#18191E] text-gray-100 text-sm placeholder-[#9CA2A9] block w-full h-32"
             placeholder="Write your message here..."
           />
           </div> 
-          <button 
+
+          <button
             type="submit"
-            className="bg-purple-600 hover:bg-purple-700 text-white font-medium py-2.5 px-5 rounded-lg w-full transition duration-300">Send Message</button>
+            disabled={isSending}
+            className={`font-medium py-2.5 px-5 rounded-lg w-full transition duration-300 text-white
+              ${isSending ? "bg-gray-500 cursor-not-allowed" : ""}
+              ${!isSending && emailSubmitted ? "bg-green-600 hover:bg-green-700" : ""}
+              ${!isSending && error ? "bg-red-600 hover:bg-red-700" : ""}
+              ${!isSending && !emailSubmitted && !error ? "bg-purple-600 hover:bg-purple-700" : ""}
+            `}
+          >
+            {isSending
+              ? "Sending..."
+              : emailSubmitted
+              ? "Message Sent ✓"
+              : error
+              ? "Failed — Try Again"
+              : "Send Message"}
+          </button>
 
         </form>
       </div>

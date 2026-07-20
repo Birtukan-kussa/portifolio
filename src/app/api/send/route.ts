@@ -4,13 +4,17 @@ import { EmailTemplate } from '../../components/EmailTemplate';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-export async function POST() {
+export async function POST(req: Request) {
   try {
+    const body = await req.json();
+    const { email, subject, message } = body;
+
     const { data, error } = await resend.emails.send({
-      from: 'Acme <onboarding@resend.dev>',
+      from: 'Portfolio Contact <onboarding@resend.dev>',
       to: ['birtukankussa@gmail.com'],
-      subject: 'Hello BK, welcome to Resend!',
-      react: EmailTemplate({ firstName: 'John' }),
+      subject: subject || 'New message from your portfolio',
+      replyTo: email,
+      react: EmailTemplate({ email, subject, message }),
     });
 
     if (error) {

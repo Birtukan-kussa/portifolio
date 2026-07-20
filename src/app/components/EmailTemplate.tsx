@@ -1,13 +1,19 @@
 import * as React from 'react';
 
 interface EmailTemplateProps {
-  firstName: string;
+  email: string;
+  subject: string;
+  message: string;
 }
 
-export function EmailTemplate({ firstName }: EmailTemplateProps) {
+export function EmailTemplate({ email, subject, message }: EmailTemplateProps) {
   return (
     <div>
-      <h1>Welcome, {firstName}!</h1>
+      <h1>New message from your portfolio</h1>
+      <p><strong>From:</strong> {email}</p>
+      <p><strong>Subject:</strong> {subject}</p>
+      <p><strong>Message:</strong></p>
+      <p>{message}</p>
     </div>
   );
 }
